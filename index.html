@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIOT ONE — Libertad Total. Control Absoluto.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#050505',
+                        darker: '#020202',
+                        accent: {
+                            cyan: '#00F0FF',
+                            purple: '#BF00FF'
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.15), inset 0 0 20px rgba(0, 240, 255, 0.05);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00F0FF;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent-cyan selection:text-black">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-md border-b border-white/5 bg-dark/70" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-accent-cyan to-accent-purple flex items-center justify-center">
+                    <div class="w-6 h-6 rounded-full bg-dark"></div>
+                </div>
+                <span class="font-display font-bold text-2xl tracking-widest text-white">RIOT</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                <a href="#features" class="hover:text-white transition-colors">Características</a>
+                <a href="#experience" class="hover:text-white transition-colors">Experiencia</a>
+                <a href="#origin" class="hover:text-white transition-colors">Origen</a>
+            </div>
+            <button class="bg-white text-black px-6 py-2 rounded-full font-medium text-sm hover:bg-accent-cyan hover:shadow-[0_0_15px_rgba(0,240,255,0.5)] transition-all">
+                Pre-ordenar
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Ambient Background Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent-purple/20 rounded-full blur-[120px] opacity-50 mix-blend-screen pointer-events-none"></div>
+        <div class="absolute top-1/2 right-0 w-[600px] h-[600px] bg-accent-cyan/10 rounded-full blur-[100px] opacity-40 mix-blend-screen pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="space-y-8 reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs font-medium uppercase tracking-wider text-accent-cyan">
+                    <span class="w-2 h-2 rounded-full bg-accent-cyan animate-pulse"></span>
+                    Nuevo Lanzamiento
+                </div>
+                
+                <h1 class="font-display text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight">
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">RIOT ONE</span>
+                    <span class="block text-3xl md:text-5xl mt-2 text-white">Libertad Total.</span>
+                    <span class="block text-3xl md:text-5xl text-gray-400">Control Absoluto.</span>
+                </h1>
+                
+                <p class="text-lg md:text-xl text-gray-400 max-w-lg leading-relaxed">
+                    Sistema DJ portátil creado en Perú para sets profesionales sin laptop. Lleva tu música a cualquier lugar sin comprometer el rendimiento.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#features" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-accent-cyan to-blue-500 text-black px-8 py-4 rounded-full font-semibold text-lg hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] transition-all transform hover:scale-105">
+                        Descubre el poder <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <button class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-medium text-lg border border-white/20 hover:bg-white/5 transition-colors">
+                        Ver video <i data-lucide="play-circle" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="relative reveal delay-200 lg:h-[600px] flex items-center justify-center">
+                <!-- Abstract Representation of DJ Controller -->
+                <div class="relative w-full aspect-square md:aspect-auto md:h-full max-h-[600px] rounded-3xl overflow-hidden glass-panel border-accent-cyan/20 p-2 shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1598653222000-6b7b7a552625?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                         alt="RIOT ONE DJ Controller" 
+                         class="w-full h-full object-cover rounded-2xl opacity-80 mix-blend-luminosity hover:mix-blend-normal hover:opacity-100 transition-all duration-700">
+                    
+                    <!-- UI Overlays to make it look technical -->
+                    <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+                        <div class="glass-panel px-4 py-2 rounded-lg backdrop-blur-md">
+                            <p class="text-xs text-accent-cyan font-mono mb-1">BPM</p>
+                            <p class="text-2xl font-display font-bold text-white">124.0</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="w-2 h-12 bg-white/20 rounded-full overflow-hidden flex flex-col justify-end">
+                                <div class="w-full h-3/4 bg-gradient-to-t from-green-500 via-yellow-400 to-red-500"></div>
+                            </div>
+                            <div class="w-2 h-12 bg-white/20 rounded-full overflow-hidden flex flex-col justify-end">
+                                <div class="w-full h-4/5 bg-gradient-to-t from-green-500 via-yellow-400 to-red-500"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-32 relative bg-darker">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Ingeniería de Precisión</h2>
+                <p class="text-gray-400 text-lg">Hardware de calidad club condensado en un formato portátil. Todo lo que necesitas para dominar la pista, sin depender de una computadora.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-accent-cyan/50 transition-all duration-500 group reveal delay-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent-cyan/10 rounded-full blur-3xl group-hover:bg-accent-cyan/20 transition-all"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-6 text-accent-cyan group-hover:scale-110 transition-transform">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 font-display">Standalone Portátil</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Procesamiento interno ultra rápido. Carga tus tracks directamente desde USB o SSD y olvídate de la laptop.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-accent-purple/50 transition-all duration-500 group reveal delay-200 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent-purple/10 rounded-full blur-3xl group-hover:bg-accent-purple/20 transition-all"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-6 text-accent-purple group-hover:scale-110 transition-transform">
+                        <i data-lucide="disc-3" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 font-display">Jog Wheels Pro</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Platos de alta resolución con pantallas LCD centrales integradas. Tensión ajustable para scratch perfecto.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-accent-cyan/50 transition-all duration-500 group reveal delay-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent-cyan/10 rounded-full blur-3xl group-hover:bg-accent-cyan/20 transition-all"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-6 text-accent-cyan group-hover:scale-110 transition-transform">
+                        <i data-lucide="sliders" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 font-display">FX Creativos</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Motor de efectos dual con controles táctiles. 16 performance pads RGB sensibles a la velocidad.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-accent-purple/50 transition-all duration-500 group reveal delay-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-accent-purple/10 rounded-full blur-3xl group-hover:bg-accent-purple/20 transition-all"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-6 text-accent-purple group-hover:scale-110 transition-transform">
+                        <i data-lucide="headphones" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 font-display">Diseñado por DJs</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Ergonomía perfecta, distancias estandarizadas y salidas de audio profesionales (XLR Master/Booth).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-16 text-center reveal">Donde la música te lleve</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6 auto-rows-[300px]">
+                <!-- Club Scene -->
+                <div class="md:col-span-2 relative rounded-3xl overflow-hidden group reveal">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Club Scene" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <h3 class="text-2xl font-bold text-white font-display mb-2">Clubes y Festivales</h3>
+                        <p class="text-gray-300">Calidad de sonido premium y conectividad pro para mainstages.</p>
+                    </div>
+                </div>
+
+                <!-- Street Sets -->
+                <div class="relative rounded-3xl overflow-hidden group reveal delay-100">
+                    <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Street DJ" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <h3 class="text-2xl font-bold text-white font-display mb-2">Street Sets</h3>
+                        <p class="text-gray-300">Ultra-portátil para armar la fiesta en cualquier lugar.</p>
+                    </div>
+                </div>
+
+                <!-- Streaming -->
+                <div class="relative rounded-3xl overflow-hidden group reveal">
+                    <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Streaming" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <h3 class="text-2xl font-bold text-white font-display mb-2">Streaming</h3>
+                        <p class="text-gray-300">Interfaz de audio integrada para transmisiones impecables.</p>
+                    </div>
+                </div>
+
+                <!-- Mobile DJ -->
+                <div class="md:col-span-2 relative rounded-3xl overflow-hidden group reveal delay-100">
+                    <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Mobile DJ" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <h3 class="text-2xl font-bold text-white font-display mb-2">Eventos y Bodas</h3>
+                        <p class="text-gray-300">Setup limpio sin cables extras ni laptops a la vista. Elegancia total.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Origin Banner -->
+    <section id="origin" class="py-24 relative overflow-hidden bg-darker border-y border-white/5">
+        <!-- Abstract Topography / Map lines background -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 40px 40px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center reveal">
+            <div class="text-6xl mb-6 animate-bounce">????</div>
+            <h2 class="font-display text-4xl md:text-6xl font-bold mb-6">Made in Peru.</h2>
+            <h3 class="font-display text-2xl md:text-4xl text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-accent-purple mb-8">Built for global DJs.</h3>
+            <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                Diseñado, testeado y ensamblado con pasión en Lima. Combinando la innovación tecnológica con la herencia de una cultura rica en ritmo y movimiento.
+            </p>
+        </div>
+    </section>
+
+    <!-- CTA & Footer -->
+    <section class="py-32 relative overflow-hidden">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-gradient-to-t from-accent-cyan/20 to-transparent rounded-t-[100%] blur-[80px] pointer-events-none"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal">
+            <h2 class="font-display text-5xl md:text-7xl font-bold text-white mb-8 text-glow">Únete al movimiento RIOT</h2>
+            <p class="text-xl text-gray-400 mb-12">No dejes que tu equipo limite tu creatividad. Sé de los primeros en experimentar el futuro del DJing.</p>
+            
+            <form class="max-w-md mx-auto flex gap-2 mb-12" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="Tu correo electrónico" class="flex-1 bg-white/5 border border-white/10 rounded-full px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-accent-cyan transition-colors">
+                <button type="submit" class="bg-white text-black px-8 py-4 rounded-full font-bold hover:bg-accent-cyan transition-colors whitespace-nowrap">
+                    Avisarme
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 bg-darker py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-full bg-gradient-to-br from-accent-cyan to-accent-purple flex items-center justify-center">
+                    <div class="w-4 h-4 rounded-full bg-darker"></div>
+                </div>
+                <span class="font-display font-bold text-xl tracking-widest text-white">RIOT</span>
+            </div>
+            
+            <div class="flex gap-6 text-sm text-gray-500">
+                <a href="#" class="hover:text-white transition-colors">Especificaciones Técnicas</a>
+                <a href="#" class="hover:text-white transition-colors">Soporte</a>
+                <a href="#" class="hover:text-white transition-colors">Prensa</a>
+            </div>
+            
+            <div class="text-sm text-gray-600">
+                &copy; 2026 RIOT Audio Perú. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initia
